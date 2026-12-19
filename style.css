@@ -1,0 +1,203 @@
+/* patricksingh.de: security printing. Pale security paper, intaglio blue and a rose second ink,
+   a guilloché seal (scene.js) that changes with every station of the CV. */
+:root {
+  --paper: #eef0e8;
+  --ink: #1f2a5c;      /* intaglio blue: seal, years, links */
+  --rose: #b8475a;     /* second ink */
+  --text: #1a1d2e;
+  --soft: #4c5170;
+  --hair: #c9cdc0;
+  --display: "Bodoni 72", "Bodoni Moda", Didot, "Bodoni MT", "Libre Bodoni", Georgia, serif;
+  --body: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --measure: 34rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10132a;
+    --ink: #c3c9f4;
+    --rose: #ef8d9c;
+    --text: #e6e8f3;
+    --soft: #a3a8c4;
+    --hair: #2b3052;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1.0625rem/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--rose); }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+#seal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+.no-3d #seal { display: none; }
+
+.masthead, main, .footer {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 48px, 1120px);
+  margin: 0 auto;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 28px 0;
+}
+.signature {
+  font: italic 400 1.35rem/1 var(--display);
+  color: var(--ink);
+  text-decoration: none;
+}
+.masthead nav { display: flex; gap: 26px; }
+.masthead nav a { color: var(--soft); text-decoration: none; font-size: 0.95rem; }
+.masthead nav a:hover { color: var(--rose); }
+
+/* Every station of the CV gets a full screen, so the seal has room to change. */
+.station {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: var(--measure);
+  padding: 64px 0;
+}
+
+.hero { min-height: calc(100svh - 90px); padding-top: 0; max-width: 40rem; }
+.hero h1 {
+  font: 400 clamp(3.4rem, 10vw, 8.2rem)/0.86 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 28px;
+}
+.hero h1 span { display: block; font-style: italic; padding-left: 0.6em; }
+.hero p { font-size: 1.2rem; color: var(--soft); max-width: 26rem; margin: 0; }
+
+/* Years, engraved: the numerals are filled with fine hatching like an intaglio print. */
+.year {
+  font: 400 clamp(4.6rem, 12vw, 8.8rem)/0.9 var(--display);
+  letter-spacing: -0.03em;
+  margin: 0 0 4px;
+  color: transparent;
+  background: repeating-linear-gradient(115deg, var(--ink) 0 1.2px, transparent 1.2px 3.4px);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.year small {
+  font-size: 0.38em;
+  letter-spacing: 0;
+  background: repeating-linear-gradient(115deg, var(--rose) 0 1.2px, transparent 1.2px 3.4px);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Microprint: a line of tiny repeated text, readable only up close. */
+.micro {
+  display: block;
+  font: 500 5.5px/1 var(--body);
+  letter-spacing: 0.08em;
+  color: var(--rose);
+  white-space: nowrap;
+  overflow: hidden;
+  margin: 10px 0 22px;
+  max-width: var(--measure);
+  user-select: none;
+}
+
+.station h2 {
+  font: 400 clamp(1.7rem, 3.4vw, 2.3rem)/1.12 var(--display);
+  color: var(--text);
+  margin: 0 0 6px;
+}
+.where { color: var(--soft); font-style: italic; margin: 0 0 18px; }
+.station p { margin: 0 0 14px; }
+
+.station ul { margin: 0 0 14px; padding: 0; list-style: none; }
+.station li { position: relative; padding-left: 1.4em; margin-bottom: 8px; }
+.station li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.55em;
+  height: 0.55em;
+  border: 1px solid var(--rose);
+  border-radius: 50%;
+}
+.stack { color: var(--soft); font-size: 0.95rem; }
+
+.station .section-title {
+  font: italic 400 clamp(2.6rem, 6vw, 4.2rem)/1 var(--display);
+  color: var(--ink);
+  margin: 0 0 22px;
+}
+
+.skills { columns: 2; column-gap: 2rem; }
+.skills li { break-inside: avoid; }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 22px; margin: 0; }
+.facts dt { color: var(--ink); font-style: italic; font-family: var(--display); font-size: 1.1rem; }
+.facts dd { margin: 0; }
+
+.button {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 13px 26px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.button:hover { background: var(--ink); color: var(--paper); }
+
+.footer {
+  display: flex;
+  gap: 24px;
+  padding: 26px 0 44px;
+  border-top: 1px solid var(--hair);
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.footer a { color: var(--soft); }
+
+/* Readability over the seal: a soft halo of paper behind text on small screens. */
+@media (max-width: 760px) {
+  .station { justify-content: flex-end; padding-bottom: 9svh; max-width: none; }
+  .hero { justify-content: flex-end; padding-bottom: 12svh; }
+  .station > * { text-shadow: 0 0 14px var(--paper), 0 0 4px var(--paper); }
+  .year, .year small { text-shadow: none; }
+  .skills { columns: 1; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: 10px; }
+}
+
+/* Legal page */
+.legal { max-width: var(--measure); padding: 40px 0 80px; }
+.legal h1 { font: italic 400 clamp(2.6rem, 6vw, 4rem)/1 var(--display); color: var(--ink); margin: 0 0 24px; }
+.legal h2 { font: 400 1.4rem var(--display); margin: 32px 0 8px; }
+.legal p { color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

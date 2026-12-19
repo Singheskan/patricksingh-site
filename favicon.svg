@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Patrick Singh">
+  <rect width="64" height="64" rx="32" fill="#eef0e8"/>
+  <g fill="none" stroke="#1f2a5c" stroke-width="1.6">
+    <circle cx="32" cy="32" r="27"/>
+    <path d="M32 9c7 9 7 37 0 46M32 9c-7 9-7 37 0 46M9 32c9-7 37-7 46 0M9 32c9 7 37 7 46 0"/>
+  </g>
+  <text x="32" y="40" text-anchor="middle" font-family="Didot, 'Bodoni 72', Georgia, serif" font-style="italic" font-size="24" fill="#b8475a">P</text>
+</svg>
