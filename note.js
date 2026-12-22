@@ -129,11 +129,11 @@ flip.onclick=()=>{const f=note.classList.toggle('flipped');flip.textContent=f?'T
     const camX = body.P.x, gy = Hh - 34 * s;
     const X = x => W * .38 + (x - camX) * PX * s, Y = y => gy + y * PX * s;
     c2.clearRect(0, 0, W, Hh);
-    c2.strokeStyle = '#1f3a34'; c2.lineWidth = 1.2 * s; c2.beginPath(); c2.moveTo(Math.max(0, X(-.5)), gy); c2.lineTo(W, gy); c2.stroke();
+    c2.strokeStyle = '#1f3a34'; c2.lineWidth = 1.2 * s; c2.beginPath(); c2.moveTo(0, gy); c2.lineTo(W, gy); c2.stroke();
     c2.font = `${10 * s}px "Work Sans", sans-serif`; c2.fillStyle = '#56685f';
-    for (let r = Math.max(0, Math.floor((camX - 4) * 10)); r < (camX + 6) * 10; r++) { const m = r / 10, x = X(m);
+    for (let r = Math.floor((camX - 4) * 10); r < (camX + 6) * 10; r++) { const m = r / 10, x = X(m);
       c2.beginPath(); c2.moveTo(x, gy); c2.lineTo(x, gy + (r % 10 === 0 ? 10 : r % 5 === 0 ? 6 : 3) * s); c2.lineWidth = .7 * s; c2.stroke();
-      if (r % 10 === 0) c2.fillText(r ? `${r / 10} m` : 'start', x + 3 * s, gy + 22 * s); }
+      if (r % 10 === 0) c2.fillText(r ? `${r < 0 ? '−' : ''}${Math.abs(r / 10)} m` : 'start', x + 3 * s, gy + 22 * s); }
     if (best > 0) { const bx = X(best); c2.strokeStyle = '#a8455a'; c2.setLineDash([4 * s, 4 * s]); c2.beginPath(); c2.moveTo(bx, gy - 120 * s); c2.lineTo(bx, gy); c2.stroke(); c2.setLineDash([]); c2.fillStyle = '#a8455a'; c2.fillText('your best', bx + 4 * s, gy - 110 * s); }
     const seg = (a, b, w, col) => { c2.strokeStyle = col; c2.lineWidth = w * s; c2.lineCap = 'round'; c2.beginPath(); c2.moveTo(X(body[a].x), Y(body[a].y)); c2.lineTo(X(body[b].x), Y(body[b].y)); c2.stroke(); };
     seg('P', 'KR', 7, '#7d8f83'); seg('KR', 'FR', 6, '#7d8f83'); seg('FR', 'TR', 5, '#7d8f83');
@@ -150,30 +150,48 @@ flip.onclick=()=>{const f=note.classList.toggle('flipped');flip.textContent=f?'T
   function loop(now) {
     acc += Math.min(.1, (now - lastT) / 1000); lastT = now;
     while (acc >= DT) { acc -= DT;
-      if (!body.fallen) { step(body, mode === 'ai' ? policyCtl(pol, body.t) : keyCtl(keys));
-        out.textContent = `${Math.max(0, body.P.x).toFixed(1)} m`;
+      if (!body.fallen && (mode === 'you' || pol)) { step(body, mode === 'ai' ? policyCtl(pol, body.t) : keyCtl(keys));
+        out.textContent = `${body.P.x < -.05 ? '−' + (-body.P.x).toFixed(1) : Math.max(0, body.P.x).toFixed(1)} m`;
+        if (mode === 'you') backwards(body);
         if (mode === 'ai' && body.t > 10) { body.fallen = true; body.timeout = true; } }
-      else if (!body.reported) { body.reported = true; const d = Math.max(0, body.P.x);
-        if (mode === 'you') { if (d > best) best = d; msg.textContent = `Fell over at ${d.toFixed(1)} m. Best: ${best.toFixed(1)} m. Press R.`; }
-        else msg.textContent = d < 3 ? `The computer fell over at ${d.toFixed(1)} m after ${gen} generations. Give it more training.` : `The computer got ${d.toFixed(1)} m after ${gen} generations. It's random search, not a neural network. Still beats most people.`; } }
+      else if (body.fallen && !body.reported) { body.reported = true; const d = Math.max(0, body.P.x);
+        if (mode === 'you') { if (d > best) best = d;
+          msg.textContent = body.P.x < -.5 ? `Fell over at −${(-body.P.x).toFixed(1)} m. Backwards and down. Bold strategy. Press R.` : `Fell over at ${d.toFixed(1)} m. Best: ${best.toFixed(1)} m. Press R.`; }
+        else msg.textContent = body.P.x < -.5 ? `The computer walked backwards (−${(-body.P.x).toFixed(1)} m). It must have watched you play.` : d < 3 ? `The computer fell over at ${d.toFixed(1)} m after ${gen} generations. Give it more training.` : `The computer got ${d.toFixed(1)} m after ${gen} generations. It's random search, not a neural network. Still beats most people.`; } }
     draw(); requestAnimationFrame(loop);
   }
   const map = { KeyA: 'a', KeyD: 'd', KeyJ: 'j', KeyL: 'l' };
-  cv.addEventListener('keydown', e => { if (map[e.code]) { keys[map[e.code]] = true; e.preventDefault(); if (mode === 'ai') { mode = 'you'; reset(); } } if (e.code === 'KeyR') { mode = 'you'; reset(); } });
+  cv.addEventListener('keydown', e => { if (map[e.code]) { keys[map[e.code]] = true; e.preventDefault(); if (mode === 'ai' && !trainBtn.disabled) { mode = 'you'; reset(); } } if (e.code === 'KeyR' && !trainBtn.disabled) { mode = 'you'; reset(); } });
   cv.addEventListener('keyup', e => { if (map[e.code]) keys[map[e.code]] = false; });
   cv.addEventListener('blur', () => keys = {});
   cv.addEventListener('pointerdown', () => cv.focus());
   document.querySelectorAll('[data-key]').forEach(btn => {
     const k = btn.dataset.key;
-    btn.addEventListener('pointerdown', e => { e.preventDefault(); if (k === 'r') { mode = 'you'; reset(); return; } if (mode === 'ai') { mode = 'you'; reset(); } keys[k] = true; });
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); if (trainBtn.disabled) return; if (k === 'r') { mode = 'you'; reset(); return; } if (mode === 'ai') { mode = 'you'; reset(); } keys[k] = true; });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, () => keys[k] = false));
   });
-  document.getElementById('train').onclick = () => {
-    msg.textContent = 'Training…';
-    setTimeout(() => {
-      for (let i = 0; i < 120; i++) { gen++; const q = bestPol && Math.random() < .75 ? mutate(bestPol) : randomPolicy(); const d = simulate(q, 10); if (d > bestAI) { bestAI = d; bestPol = q; } }
-      mode = 'ai'; pol = bestPol; reset(); cv.focus(); document.getElementById('train').textContent = 'Train 120 more generations';
-    }, 30);
+  // walking backwards: one line per milestone, each said once per run
+  const BACK = [[.5, 'Wrong way. The CV is to the right.'], [1.5, 'Still backwards. Technically that\'s a moonwalk.'],
+    [3, 'You are now walking away from the job offer.'], [5, 'Five metres in reverse. Is this a rollback?'],
+    [8, 'At this point you\'re undoing my whole career.'], [12, 'git revert, but with legs. Respect.']];
+  function backwards(b) { const d = -b.P.x; while ((b.back || 0) < BACK.length && d > BACK[b.back || 0][0]) { msg.textContent = BACK[b.back || 0][1]; b.back = (b.back || 0) + 1; } }
+
+  // training in small batches, so you can watch it learn (and read its excuses)
+  const TRAIN_LINES = [[0, 'Initialising some random legs.'], [10, 'Mostly falls over, but with confidence.'], [25, 'Has discovered that legs exist.'],
+    [45, 'Tried the moonwalk. Rejected.'], [65, 'Walking. Well, controlled falling.'], [90, 'Almost has rhythm.'], [110, 'Good enough to ship.'],
+    [130, 'Now overthinking it.'], [170, 'Asking for a raise.'], [220, 'Has started writing its own CV.'], [300, 'Refuses to do standups.'],
+    [400, 'Considering a career in PKI.'], [600, 'Out-walks the author. You can stop now.']];
+  const trainBtn = document.getElementById('train');
+  trainBtn.onclick = () => {
+    if (trainBtn.disabled) return; trainBtn.disabled = true; mode = 'ai'; pol = null; body = make(); body.fallen = true; body.reported = true;
+    const goal = gen + 120;
+    const batch = () => {
+      for (let i = 0; i < 8 && gen < goal; i++) { gen++; const q = bestPol && Math.random() < .75 ? mutate(bestPol) : randomPolicy(); const d = simulate(q, 10); if (d > bestAI) { bestAI = d; bestPol = q; } }
+      msg.textContent = `Generation ${gen}, best ${Math.max(0, bestAI).toFixed(1)} m. ${TRAIN_LINES.filter(([g]) => g <= gen).pop()[1]}`;
+      if (gen < goal) setTimeout(batch, 110);
+      else { pol = bestPol; body = make(); trainBtn.disabled = false; trainBtn.textContent = 'Train 120 more generations'; cv.focus(); }
+    };
+    batch();
   };
   reset(); requestAnimationFrame(loop);
 })();
