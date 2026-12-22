@@ -5,187 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Patrick Singh</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Patrick Singh, senior software engineer for PKI. Java, Spring, identity and access management, IT security.">
+  <meta name="description" content="Patrick Singh, senior software engineer for PKI in Darmstadt. Before that team lead in SAP Concur projects. Java, Spring, Keycloak, IT security.">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <canvas id="seal" aria-hidden="true"></canvas>
+<main class="wrap">
+  <div class="stage">
+    <div class="note" id="note">
+      <div class="face front">
+        <svg viewBox="0 0 1000 490" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g id="deco" fill="none"></g></svg>
+        <div class="top"><div class="bank">BANK OF VERIFIED TRUST</div><h1 class="name">Patrick Singh</h1><div class="denom">One Senior Software Engineer, PKI</div></div>
+        <div class="serial">PKI 2026 000001</div>
+        <div class="glyph" aria-hidden="true">1<small>ENGINEER</small></div>
+        <svg class="strings" id="strings" viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Six guitar strings. Drag across them to play."></svg>
+      </div>
+      <div class="face back">
+        <svg viewBox="0 0 1000 490" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="deco2" fill="none"></g></svg>
+        <div class="in"><div class="bank">BACKED BY</div>
+          <ul><li>PKI and cryptography</li><li>IT security, security architecture</li><li>Keycloak, OAuth2, identity and access</li><li>Spring Boot, Security, Data</li><li>Java, Python, C/C++, SQL</li><li>REST, SOAP, SAP Concur</li><li>Leading and coaching a team</li><li>Microservices, distributed systems</li><li>Docker, Jenkins, Linux servers</li><li>Code review and quality</li></ul>
+          <p>Legal tender for certificate problems, public and private. Issued in Darmstadt, 2026. Not redeemable for an address or phone number.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="bar"><button id="flip">Turn it over</button><span class="hint">Drag across the strings. Tuned F A C G C E, because of course.</span></div>
 
-  <header class="masthead">
-    <a class="signature" href="#top">Patrick Singh</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <div class="hs-head">
+    <h2>The rest, in <em>one round trip.</em></h2>
+    <p>TLS 1.3 gets two strangers to trust each other in a single round trip. That's my job now, so here's my CV the same way.</p>
+  </div>
 
-  <main id="top">
-    <section class="station hero" data-seal="0">
-      <h1>Patrick <span>Singh</span></h1>
-      <p>I'm a software engineer working on public key infrastructure. Before that I led a
-        development team. Security is where I come from.</p>
-    </section>
+  <div class="diagram">
+    <div class="lanes" aria-hidden="true"><span>you</span><span>me</span></div>
+    <div class="life l"></div><div class="life r"></div>
 
-    <section class="station" data-seal="1">
-      <h2>In short</h2>
-      <span class="micro" aria-hidden="true"></span>
-      <p>I build secure, scalable Java platforms: Spring Boot, Keycloak, REST and the
-        integrations around them. I've owned system design and architecture, led a team, and
-        I still like writing the code myself.</p>
-      <p>For my master's thesis I brought Trusted Platform Modules into the Chromium browser. Now
-        I work on PKI, so I'm back where that started.</p>
-    </section>
+    <section class="msg"><p class="label">ClientHello</p><div class="arrow"></div>
+      <div class="body"><p>You show up. Supported cipher suites: curiosity, a job opening, or a PKI problem nobody else wants.</p></div></section>
 
-    <section class="station" data-seal="2">
-      <p class="year">2014<small>–19</small></p>
-      <span class="micro" aria-hidden="true"></span>
-      <h2>B.Sc. Computer Science</h2>
-      <p class="where">Technische Universität Darmstadt</p>
-      <p>My thesis added ε-differential privacy to the Neo4j graph database: NoSQL, data
-        architecture and privacy technology.</p>
-    </section>
+    <section class="msg me"><p class="label">ServerHello</p><div class="arrow"></div>
+      <div class="body"><h3>Hi, I'm Patrick.</h3>
+        <p>I work on public key infrastructure at MTG AG in Darmstadt. Before that I led a development team in large SAP Concur projects. I build secure, scalable Java platforms, and I still like writing the code myself.</p></div></section>
 
-    <section class="station" data-seal="3">
-      <p class="year">2018<small>–19</small></p>
-      <span class="micro" aria-hidden="true"></span>
-      <h2>Analyst</h2>
-      <p class="where">Junior Comtec Projektmanagement GmbH</p>
-      <p>Germany's oldest student consultancy. Real business projects, coaching and training
-        while I was still studying.</p>
-    </section>
+    <section class="msg me"><p class="label">EncryptedExtensions</p><div class="arrow"></div>
+      <div class="body"><h3>What I'm good at</h3>
+        <div class="tags"><span>PKI</span><span>cryptography</span><span>security architecture</span><span>Keycloak</span><span>OAuth2</span><span>Spring Boot</span><span>microservices</span><span>SAP Concur</span><span>REST · SOAP</span><span>Java</span><span>Python</span><span>C/C++</span><span>leading a team</span><span>code review</span><span>Docker · Jenkins</span></div>
+        <p class="aside">Encrypted, so only you can read it. You and everyone else on this page.</p></div></section>
 
-    <section class="station" data-seal="4">
-      <p class="year">2019<small>–22</small></p>
-      <span class="micro" aria-hidden="true"></span>
-      <h2>Student assistant, cyber-physical systems security</h2>
-      <p class="where">Fraunhofer Institute for Secure Information Technology SIT</p>
-      <p>I built a graph-based application that helps with mathematical proofs for trustworthy
-        systems. GUIs in Python and Qt5, plus TypeScript, Electron, React Native and Node.js.</p>
-    </section>
+    <section class="msg me"><p class="label">Certificate</p><div class="arrow"></div>
+      <div class="body"><h3>My chain</h3>
+        <ol class="chain">
+          <li class="now"><span class="yr">2026–now</span><div><small>MTG AG, DARMSTADT</small><b>Senior Software Engineer PKI.</b> Certificates, keys and the trust behind them. My master's thesis brought TPMs into the browser, so this is coming home.</div></li>
+          <li><span class="yr">2025–26</span><div><small>ROCON</small><b>Senior Software Engineer, Team Lead.</b>
+            <ul><li>Led the team, technically and as their manager, in large SAP Concur environments</li><li>Keycloak and OAuth2 for multi-tenant systems; Spring Boot and REST</li><li>SAP Concur over REST and SOAP in real time; customer projects of 1,400+ hours</li></ul></div></li>
+          <li><span class="yr">2022–25</span><div><small>ROCON</small><b>Consultant, then Senior Consultant.</b> Spring, integration architectures, a monolith modernised with security in mind.</div></li>
+          <li><span class="yr">2019–22</span><div><small>FRAUNHOFER SIT</small><b>Student assistant.</b> A graph tool for proofs about trustworthy systems.</div></li>
+          <li><span class="yr">2020–22</span><div><small>TU DARMSTADT · UNIVERSITAS INDONESIA</small><b>M.Sc. Computer Science.</b> TPMs inside Chromium through W3C WebCrypto. A semester in Jakarta on machine learning and object detection, 3.8 GPA.</div></li>
+          <li><span class="yr">2014–19</span><div><small>TU DARMSTADT · JUNIOR COMTEC</small><b>B.Sc. Computer Science.</b> Differential privacy for Neo4j, and an analyst job at Germany's oldest student consultancy.</div></li>
+        </ol></div></section>
 
-    <section class="station" data-seal="5">
-      <p class="year">2019<small>–20</small></p>
-      <span class="micro" aria-hidden="true"></span>
-      <h2>A semester in Indonesia</h2>
-      <p class="where">Universitas Indonesia, part of my master's</p>
-      <p>Machine learning and object detection. 3.8 GPA.</p>
-    </section>
+    <section class="msg me"><p class="label">CertificateVerify</p><div class="arrow"></div>
+      <div class="body"><h3>Signed by someone else</h3>
+        <p>SAP Generative AI Developer (2026), SAP S/4HANA Cloud Implementation (2025), Project manager, IHK Heilbronn-Franken (2024).</p>
+        <p class="aside">A certificate you sign yourself proves nothing. These are signed by other people.</p></div></section>
 
-    <section class="station" data-seal="6">
-      <p class="year">2020<small>–22</small></p>
-      <span class="micro" aria-hidden="true"></span>
-      <h2>M.Sc. Computer Science</h2>
-      <p class="where">Technische Universität Darmstadt</p>
-      <p>Thesis: Trusted Platform Modules (TPMs) inside the Chromium browser, made usable through
-        the W3C Web Cryptography API. C/C++ and TypeScript, with a focus on IT security,
-        cryptography and distributed systems.</p>
-    </section>
+    <section class="msg me"><p class="label">ApplicationData</p><div class="arrow"></div>
+      <div class="body wide"><h3>Off work</h3>
+        <p>Guitar, that's the strings up top. Machine learning since that semester in Jakarta, and robots whenever there's time. From 2012 to 2018 I was a volunteer firefighter.</p>
+        <div class="panels">
+          <div class="panel game"><div class="game-head"><h4>Teach a robot to walk</h4><span id="wdist">0.0 m</span></div>
+            <p>Four motors, one gyroscope, no talent. Click the robot and use the keys, or the buttons on a phone.</p>
+            <canvas id="walker" tabindex="0" aria-label="Walking robot game. A and D swing the thighs, J and L bend the knees, R starts over."></canvas>
+            <div class="controls">
+              <button data-key="a"><kbd>A</kbd> thighs</button><button data-key="d"><kbd>D</kbd> thighs</button>
+              <button data-key="j"><kbd>J</kbd> left knee</button><button data-key="l"><kbd>L</kbd> right knee</button>
+              <button data-key="r"><kbd>R</kbd> again</button>
+              <button id="train" style="margin-left:auto">Let the computer learn it</button>
+            </div>
+            <div id="wmsg"></div></div>
+          <div class="panel"><h4>Counterfeit detector</h4><p>A neural network that checks the note up top.</p><div class="detector" id="det"><button id="check">Check the note</button></div></div>
+        </div></div></section>
 
-    <section class="station" id="work" data-seal="7">
-      <p class="year">2022<small>–24</small></p>
-      <span class="micro" aria-hidden="true"></span>
-      <h2>Software Development Consultant</h2>
-      <p class="where">rocon Rohrbach EDV-Consulting GmbH</p>
-      <ul>
-        <li>Built and integrated enterprise software on the Spring Framework and PrimeFaces</li>
-        <li>Worked on architecture decisions and technical concepts</li>
-      </ul>
-    </section>
-
-    <section class="station" data-seal="8">
-      <p class="year">2024<small>–25</small></p>
-      <span class="micro" aria-hidden="true"></span>
-      <h2>Senior Software Development Consultant</h2>
-      <p class="where">rocon Rohrbach EDV-Consulting GmbH</p>
-      <ul>
-        <li>Extended and scaled complex integration architectures</li>
-        <li>Modernised a monolith, with a focus on security and maintainability</li>
-        <li>Advised on architecture and built RESTful web services in Java 11</li>
-      </ul>
-    </section>
-
-    <section class="station" data-seal="9">
-      <p class="year">2025<small>–26</small></p>
-      <span class="micro" aria-hidden="true"></span>
-      <h2>Senior Software Engineer, Team Lead</h2>
-      <p class="where">rocon Rohrbach EDV-Consulting GmbH</p>
-      <ul>
-        <li>Led a development team, technically and as their manager, in large SAP Concur environments</li>
-        <li>Designed and built secure, scalable enterprise Java platforms with Spring Boot, Keycloak and REST</li>
-        <li>Identity and access management with Keycloak, including OAuth2 patterns for multi-tenant systems</li>
-        <li>Connected SAP Concur over REST and SOAP with real-time data sync</li>
-        <li>End-to-end responsibility for customer projects of 1,400+ hours, with business stakeholders and SAP teams</li>
-        <li>Hands-on across the stack: Java, Spring Boot, Thymeleaf, MySQL, and running the Ubuntu servers behind it, Apache2 reverse proxy included</li>
-      </ul>
-    </section>
-
-    <section class="station" data-seal="10">
-      <p class="year">2026<small>–now</small></p>
-      <span class="micro" aria-hidden="true"></span>
-      <h2>Senior Software Engineer PKI</h2>
-      <p class="where">MTG AG, Darmstadt</p>
-      <p>Public key infrastructure: certificates, keys and the trust behind them.</p>
-    </section>
-
-    <section class="station" id="skills" data-seal="11">
-      <h2 class="section-title">What I'm good at</h2>
-      <ul class="skills">
-        <li>IT security and security architecture</li>
-        <li>PKI and cryptography</li>
-        <li>Identity and access management with Keycloak and OAuth2</li>
-        <li>Microservices and distributed systems</li>
-        <li>Spring Boot, Spring Security, Spring Data</li>
-        <li>REST and SOAP integrations, SAP Concur</li>
-        <li>Java, Python, C/C++, SQL</li>
-        <li>Leading and coaching a team</li>
-        <li>Code reviews and quality</li>
-        <li>Jenkins, CI/CD, Docker, Linux servers</li>
-      </ul>
-    </section>
-
-    <section class="station" data-seal="12">
-      <h2 class="section-title">Certificates</h2>
-      <dl class="facts">
-        <dt>04/2026</dt><dd>SAP Certified: SAP Generative AI Developer</dd>
-        <dt>03/2025</dt><dd>SAP Certified Associate: Implementation Consultant, SAP S/4HANA Cloud Public Edition</dd>
-        <dt>08/2024</dt><dd>Project manager (Projektleiter), IHK Heilbronn-Franken</dd>
-      </dl>
-    </section>
-
-    <section class="station" data-seal="13">
-      <h2 class="section-title">Toolbox</h2>
-      <dl class="facts">
-        <dt>Languages</dt><dd>Java, Python, C/C++, TypeScript, JavaScript, HTML/CSS, SQL, HQL</dd>
-        <dt>Frameworks</dt><dd>Spring Boot, Spring Security, Spring Data, JPA, Hibernate, Thymeleaf, PrimeFaces</dd>
-        <dt>Identity</dt><dd>Keycloak, OAuth2</dd>
-        <dt>Running it</dt><dd>Docker, Jenkins, Loki, CI/CD, Ubuntu Server, Apache2, JUnit, Maven</dd>
-        <dt>Integration</dt><dd>REST, SOAP, SAP Concur, MySQL</dd>
-        <dt>Day to day</dt><dd>Jira, Confluence, Git</dd>
-        <dt>Spoken</dt><dd>German (native), English (business fluent), Polish (basic)</dd>
-      </dl>
-    </section>
-
-    <section class="station" data-seal="14">
-      <h2 class="section-title">Off work</h2>
-      <p>I play a lot of guitar and go running to switch off. From 2012 to 2018 I was a volunteer
-        firefighter. I keep up with PKI and secure systems because I just like that stuff.</p>
-      <p>The pattern behind this text is a guilloché, the line art on banknotes that makes them
-        hard to forge. It's drawn live from a few overlapping waves, a bit like overtones on a
-        guitar string.</p>
-    </section>
-
-    <section class="station" id="contact" data-seal="15">
-      <h2 class="section-title">Say hi</h2>
-      <p>The easiest way to reach me is LinkedIn.</p>
-      <a class="button" href="https://www.linkedin.com/in/patrick-singh-0937a315b">Message me on LinkedIn</a>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <a href="/privacy.html">Privacy</a>
-  </footer>
-
-  <script type="module" src="/scene.js"></script>
+    <section class="msg"><p class="label">Finished</p><div class="arrow"></div>
+      <div class="body"><h3>Your turn.</h3><p>Handshake done. The easiest way to reach me is LinkedIn.</p>
+        <a class="btn" href="https://www.linkedin.com/in/patrick-singh-0937a315b">Message me on LinkedIn</a></div></section>
+  </div>
+</main>
+<footer><a href="/privacy.html">Privacy</a></footer>
+<script src="/note.js"></script>
 </body>
 </html>
